@@ -65,9 +65,13 @@ await udp.close(socketId);
   `Info.plist` (the Atmosphere app already declares this in `config.xml`).
 * **Multicast entitlement** — since iOS 14, sending to multicast/broadcast
   addresses (`239.255.255.250`, `255.255.255.255`) requires the
-  `com.apple.developer.networking.multicast` entitlement, which must be requested
-  from Apple and added to the provisioning profile. If discovery finds nothing on
-  iOS 14+, this entitlement is almost certainly the cause.
+  `com.apple.developer.networking.multicast` entitlement. This plugin's
+  `plugin.xml` declares it (into `*-Debug.plist`/`*-Release.plist`), but the
+  entitlement must still be **granted by Apple on your provisioning profile** —
+  request it at
+  <https://developer.apple.com/contact/request/networking-multicast>. If
+  discovery finds nothing on iOS 14+, a missing/ungranted entitlement is almost
+  certainly the cause.
 
 ### Android
 

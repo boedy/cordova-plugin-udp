@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
-        id="cordova-plugin-udp" version="1.0.0">
+        id="cordova-plugin-udp" version="1.1.0">
     <name>Cordova UDP</name>
     <description>
         Minimal UDP datagram sockets for Cordova (iOS / Android). A thin,
@@ -40,6 +40,20 @@
                 <param name="ios-package" value="UdpPlugin" />
             </feature>
         </config-file>
+
+        <!-- iOS 14+ requires the multicast entitlement to send/receive BOTH
+             multicast (239.255.255.250) and limited broadcast (255.255.255.255)
+             UDP. SSDP discovery needs both, so the plugin declares it itself
+             (the same way it declares CHANGE_WIFI_MULTICAST_STATE on Android).
+             NOTE: this entitlement must be granted on your Apple provisioning
+             profile — request it at https://developer.apple.com/contact/request/networking-multicast -->
+        <config-file target="*-Debug.plist" parent="com.apple.developer.networking.multicast">
+            <true/>
+        </config-file>
+        <config-file target="*-Release.plist" parent="com.apple.developer.networking.multicast">
+            <true/>
+        </config-file>
+
         <header-file src="src/ios/UdpPlugin.h" />
         <source-file src="src/ios/UdpPlugin.m" />
     </platform>
