@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-udp" version="1.0.0">
+    <name>Cordova UDP</name>
+    <description>
+        Minimal UDP datagram sockets for Cordova (iOS / Android). A thin,
+        dgram-like primitive built for SSDP-based device discovery (e.g. Sonos),
+        so the same JavaScript discovery logic can run in the WebView that runs
+        on Node/Electron.
+    </description>
+    <license>Apache 2.0</license>
+    <keywords>cordova,udp,datagram,ssdp,discovery,socket,multicast,ios,android</keywords>
+    <author>Kollekt.FM</author>
+
+    <js-module src="www/udp.js" name="udp">
+        <clobbers target="cordova.plugins.udp" />
+    </js-module>
+
+    <!-- Android -->
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="UdpPlugin">
+                <param name="android-package" value="fm.kollekt.udp.UdpPlugin" />
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+            <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+        </config-file>
+
+        <source-file src="src/android/UdpPlugin.java" target-dir="src/fm/kollekt/udp/" />
+    </platform>
+
+    <!-- iOS -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/widget">
+            <feature name="UdpPlugin">
+                <param name="ios-package" value="UdpPlugin" />
+            </feature>
+        </config-file>
+        <header-file src="src/ios/UdpPlugin.h" />
+        <source-file src="src/ios/UdpPlugin.m" />
+    </platform>
+</plugin>

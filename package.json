@@ -1,0 +1,44 @@
+{
+  "name": "cordova-plugin-udp",
+  "version": "1.0.0",
+  "description": "Minimal UDP datagram sockets for Cordova (iOS / Android), built for SSDP-based device discovery.",
+  "cordova": {
+    "id": "cordova-plugin-udp",
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  },
+  "files": [
+    "src/",
+    "www/",
+    "plugin.xml",
+    "README.md"
+  ],
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-ios",
+    "cordova-android",
+    "udp",
+    "datagram",
+    "ssdp",
+    "discovery",
+    "multicast"
+  ],
+  "engines": [
+    {
+      "name": "cordova",
+      "version": ">=9.0.0"
+    }
+  ],
+  "author": "Kollekt.FM",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boedy/cordova-plugin-udp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/boedy/cordova-plugin-udp/issues"
+  },
+  "homepage": "https://github.com/boedy/cordova-plugin-udp#readme"
+}
